@@ -8,7 +8,7 @@ const registerUser = async (req, res) => {
         const { name, email, phone, password } = req.body;
 
         if (!name || !email || !phone || !password) {
-            return res.send(400).json({
+            return res.status(400).json({
                 success: false,
                 message: "All Fields are Required"
             })
@@ -38,7 +38,7 @@ const registerUser = async (req, res) => {
         res.status(201).json({
             success: true,
             message: "User registered Succesfully",
-            data: createUser
+            data: userResponse,
         })
 
     } catch (error) {
@@ -116,7 +116,7 @@ const loginUser = async (req, res) => {
         })
     } catch (error) {
         console.error(error)
-        res.status(501).json({
+        res.status(500).json({
             success: false,
             message: "Internal server error"
         })

@@ -3,14 +3,17 @@ const app = express();
 require('dotenv').config();
 
 const connectDB = require("./config/db")
+const port = process.env.PORT || 5000;
+
 const authRoute = require('./routes/auth.routes');
 const userRoute = require('./routes/user.routes');
-const port = process.env.PORT || 5000;
+const agentRouter = require("./routes/agent.routes");
 
 app.use(express.json());
 
 app.use('/api/users',userRoute);
 app.use('/api/auth',authRoute);
+app.use('/api/agents',agentRouter);
 
 connectDB();
 
