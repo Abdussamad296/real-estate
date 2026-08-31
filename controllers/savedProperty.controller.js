@@ -19,7 +19,7 @@ const saveProperty = async (req, res) => {
       });
     }
 
-    const existingSavedProperty = await SavedProperty.find({
+    const existingSavedProperty = await SavedProperty.findOne({
       user: userId,
       property: propertyId,
     });

@@ -48,21 +48,21 @@ propertyRouter.delete(
 propertyRouter.get(
   "/admin/pending",
   authMiddleware,
-  roleMiddleware("agent"),
+  roleMiddleware("admin"),
   getPendingProperties,
 );
 
 propertyRouter.patch(
   "/admin/:propertId/approve",
   authMiddleware,
-  roleMiddleware("agent"),
+  roleMiddleware("admin"),
   approveProperty,
 );
 
 propertyRouter.patch(
   "/admin/:propertyId/reject",
   authMiddleware,
-  roleMiddleware("agent"),
+  roleMiddleware("admin"),
   rejectProperty,
 );
 
